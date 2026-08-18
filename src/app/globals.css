@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paper + ink */
+  --color-paper: #fbfaf8;
+  --color-paper-2: #f2f0ec;
+  --color-paper-3: #e9e6e1;
+  --color-ink: #16130f;
+  --color-ink-soft: #3d3934;
+  --color-muted: #7a736c;
+  --color-rule: #e3ded7;
+  --color-accent: #f04f32;
+  --color-cobalt: #3157ff;
+  --color-midnight: #0a1033;
+
+  --font-display: var(--font-display), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  border-color: var(--color-rule);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-padding-top: 5rem;
+}
+
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 4rem;
+  }
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -0.012em;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 105rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .wrap {
+    padding-inline: 3rem;
+  }
+}
+@media (min-width: 1280px) {
+  .wrap {
+    padding-inline: 5rem;
+  }
+}
+@media (min-width: 1600px) {
+  .wrap {
+    padding-inline: 6rem;
+  }
+}
+
+@utility h-display {
+  font-family: var(--font-display);
+  font-weight: 520;
+  font-stretch: 92%;
+  letter-spacing: -0.05em;
+  line-height: 0.96;
+}
+
+@utility h-lg {
+  font-family: var(--font-display);
+  font-weight: 520;
+  font-stretch: 94%;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  font-size: clamp(2.55rem, 5.2vw, 5.25rem);
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 400;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+@utility section-pad {
+  padding-block: clamp(5.5rem, 9vw, 10rem);
+}
+
+@utility body-lg {
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  line-height: 1.65;
+  letter-spacing: -0.018em;
+}
+
+@utility display-kicker {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.8rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+@utility rule-t {
+  border-top: 1px solid var(--color-rule);
+}
+
+/* Link with a rule that wipes in on hover */
+@utility link-wipe {
+  position: relative;
+  display: inline-block;
+}
+.link-wipe::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.15em;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link-wipe:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.drift-track {
+  animation: drift var(--drift-duration, 60s) linear infinite;
+}
+.drift-host:hover .drift-track {
+  animation-play-state: paused;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: clamp(72px, 8vw, 128px) clamp(72px, 8vw, 128px);
+  mask-image: linear-gradient(to right, black, transparent 75%);
+}
+
+.image-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.18) 48%, transparent 66%);
+  transform: translateX(-120%);
+  transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.image-shine:hover::after {
+  transform: translateX(120%);
+}
